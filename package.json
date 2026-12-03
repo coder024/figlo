@@ -1,0 +1,20 @@
+{
+  "name": "figlo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FIGLO — Train. Then glow. India's fitness-first, glamour-always marketplace.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "migrate": "node server/db/migrate.js",
+    "seed": "node server/db/seed.js",
+    "make-admin": "node server/scripts/make-admin.js",
+    "test": "node --test --test-concurrency=1 test/e2e.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "engines": { "node": ">=20" },
+  "author": "Khushboo Kumari",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,93 @@
+# Render Blueprint — Dashboard → New → Blueprint → pick this repo.
+# Creates: a PostgreSQL database + the FIGLO web service (site, API, admin, background worker in one process).
+databases:
+  - name: figlo-db
+    region: singapore
+    plan: basic-256mb          # paid plan: daily backups, never expires (the free plan is deleted after 30 days)
+    databaseName: figlo
+    user: figlo
+
+services:
+  - type: web
+    name: figlo
+    runtime: node
+    region: singapore
+    plan: starter
+    buildCommand: npm ci --omit=dev || npm install --omit=dev
+    startCommand: node server/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        value: https://figlo.in
+      - key: DATABASE_URL
+        fromDatabase:
+          name: figlo-db
+          property: connectionString
+      - key: APP_SECRET
+        generateValue: true
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: SUPPORT_EMAIL
+        value: support@figlo.in
+      - key: BUSINESS_CIN
+        sync: false
+      - key: POLICY_EFFECTIVE_DATE
+        sync: false
+      - key: SUPPORT_PHONE
+        sync: false
+      - key: BUSINESS_LEGAL_NAME
+        value: Kapexis Technologies Private Limited
+      - key: BUSINESS_GSTIN
+        sync: false
+      - key: BUSINESS_ADDRESS
+        sync: false
+      - key: BUSINESS_STATE
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: FIGLO <orders@figlo.in>
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        generateValue: true
+      - key: SHIPROCKET_EMAIL
+        sync: false
+      - key: SHIPROCKET_PASSWORD
+        sync: false
+      - key: SHIPROCKET_WEBHOOK_TOKEN
+        generateValue: true
+      - key: SHIPROCKET_PICKUP_LOCATION
+        value: Primary
+      - key: RETURN_WAREHOUSE_ADDRESS
+        sync: false
+      - key: RETURN_WAREHOUSE_CITY
+        sync: false
+      - key: RETURN_WAREHOUSE_STATE
+        sync: false
+      - key: RETURN_WAREHOUSE_PINCODE
+        sync: false
+      - key: RETURN_WAREHOUSE_PHONE
+        sync: false
+      - key: GOOGLE_CLIENT_IDS
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
+      - key: OPS_ALERT_WEBHOOK_URL
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
